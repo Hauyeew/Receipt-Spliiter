@@ -186,13 +186,24 @@ function allocateTip(session: SplitSession, foodByPerson: Map<string, number>): 
 }
 
 function allocateFees(session: SplitSession, foodByPerson: Map<string, number>): Map<string, number> {
-  const activeParticipantIds = getActiveParticipantIds(session);
+  const { receipt } = session;
+  const subtotal = getReceiptSubtotal(receipt);
+  const result = new Map<string, number>();
 
-  if (session.receipt.fees === 0 || activeParticipantIds.length === 0) {
-    return new Map();
+  if (receipt.fees === 0 || subtotal === 0) {
+    return result;
   }
 
-  return allocateProportionally(session.receipt.fees, foodByPerson);
+  const feeRate = receipt.fees / subtotal;
+
+  for (const [personId, food] of foodByPerson.entries()) {
+    if (food <= 0) {
+      continue;
+    }
+    result.set(personId, roundMoney(food * feeRate));
+  }
+
+  return result;
 }
 
 export function computePersonBreakdown(

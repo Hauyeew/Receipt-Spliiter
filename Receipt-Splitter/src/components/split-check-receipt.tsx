@@ -61,9 +61,7 @@ export function SplitCheckReceipt({ session, totals, validation }: SplitCheckRec
             <ReceiptRow label="  Food" value={`$${breakdown.food.toFixed(2)}`} size="sm" />
             <ReceiptRow label="  Tax" value={`$${breakdown.tax.toFixed(2)}`} size="sm" />
             <ReceiptRow label="  Tip" value={`$${breakdown.tip.toFixed(2)}`} size="sm" />
-            {breakdown.fees > 0 ? (
-              <ReceiptRow label="  Fees" value={`$${breakdown.fees.toFixed(2)}`} size="sm" />
-            ) : null}
+            <ReceiptRow label="  Fees" value={`$${breakdown.fees.toFixed(2)}`} size="sm" />
             {index < totals.length - 1 ? <ReceiptDivider /> : null}
           </View>
         );

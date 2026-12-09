@@ -69,9 +69,7 @@ export default function SelectItemsScreen() {
             <ReceiptRow label="Food" value={`$${breakdown.food.toFixed(2)}`} />
             <ReceiptRow label="Tax" value={`$${breakdown.tax.toFixed(2)}`} />
             <ReceiptRow label="Tip" value={`$${breakdown.tip.toFixed(2)}`} />
-            {breakdown.fees > 0 ? (
-              <ReceiptRow label="Fees" value={`$${breakdown.fees.toFixed(2)}`} />
-            ) : null}
+            <ReceiptRow label="Fees" value={`$${breakdown.fees.toFixed(2)}`} />
             <ReceiptRow label="TOTAL" value={`$${breakdown.total.toFixed(2)}`} bold size="lg" />
           </View>
           <PrimaryButton
