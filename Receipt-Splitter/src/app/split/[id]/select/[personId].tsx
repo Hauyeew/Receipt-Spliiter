@@ -25,11 +25,17 @@ import {
 } from '@/models/LineItem';
 
 export default function SelectItemsScreen() {
-  const { id, personId } = useLocalSearchParams<{ id: string; personId: string }>();
+  const { id, personId, from } = useLocalSearchParams<{
+    id: string;
+    personId: string;
+    from?: string | string[];
+  }>();
   const router = useRouter();
   const session = useRequiredSession();
   const { adjustItemClaimQuantity, setItemSharedAmong } = useSplitContext();
   const breakdown = usePersonTotal(session, personId);
+  const fromParam = Array.isArray(from) ? from[0] : from;
+  const fromSummary = fromParam === 'summary';
 
   if (!session) {
     return <Redirect href="/" />;
@@ -37,7 +43,7 @@ export default function SelectItemsScreen() {
 
   const participant = session.participants.find((person) => person.id === personId);
   const currentIndex = session.participants.findIndex((person) => person.id === personId);
-  const nextParticipant = session.participants[currentIndex + 1];
+  const nextParticipant = fromSummary ? undefined : session.participants[currentIndex + 1];
 
   if (!participant) {
     return (
@@ -51,6 +57,15 @@ export default function SelectItemsScreen() {
   }
 
   function handleContinue() {
+    if (fromSummary) {
+      if (router.canGoBack()) {
+        router.back();
+        return;
+      }
+      router.replace(`/split/${id}/summary`);
+      return;
+    }
+
     if (nextParticipant) {
       router.push(`/split/${id}/select/${nextParticipant.id}`);
       return;
@@ -73,7 +88,13 @@ export default function SelectItemsScreen() {
             <ReceiptRow label="TOTAL" value={`$${breakdown.total.toFixed(2)}`} bold size="lg" />
           </View>
           <PrimaryButton
-            label={nextParticipant ? `Continue to ${nextParticipant.name}` : 'View summary'}
+            label={
+              fromSummary
+                ? 'Back to summary'
+                : nextParticipant
+                  ? `Continue to ${nextParticipant.name}`
+                  : 'View summary'
+            }
             onPress={handleContinue}
           />
         </>

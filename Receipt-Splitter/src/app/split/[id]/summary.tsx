@@ -33,6 +33,10 @@ export default function SummaryScreen() {
     router.push(`/split/${id}/select/${firstParticipant.id}`);
   }
 
+  function handleEditPerson(personId: string) {
+    router.push(`/split/${id}/select/${personId}?from=summary`);
+  }
+
   return (
     <ScreenContainer
       variant="receipt"
@@ -48,7 +52,12 @@ export default function SummaryScreen() {
           <PrimaryButton label="Done" variant="secondary" onPress={handleDone} />
         </>
       }>
-      <SplitCheckReceipt session={activeSession} totals={totals} validation={validation} />
+      <SplitCheckReceipt
+        session={activeSession}
+        totals={totals}
+        validation={validation}
+        onEditPerson={handleEditPerson}
+      />
     </ScreenContainer>
   );
 }

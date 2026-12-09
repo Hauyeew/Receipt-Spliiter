@@ -1,7 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import {
   ReceiptDivider,
+  ReceiptPalette,
   ReceiptPaper,
   ReceiptRow,
   ReceiptText,
@@ -14,9 +15,15 @@ type SplitCheckReceiptProps = {
   session: SplitSession;
   totals: PersonBreakdown[];
   validation: SplitValidation;
+  onEditPerson?: (personId: string) => void;
 };
 
-export function SplitCheckReceipt({ session, totals, validation }: SplitCheckReceiptProps) {
+export function SplitCheckReceipt({
+  session,
+  totals,
+  validation,
+  onEditPerson,
+}: SplitCheckReceiptProps) {
   return (
     <ReceiptPaper>
       <ReceiptText center bold size="lg">
@@ -52,12 +59,28 @@ export function SplitCheckReceipt({ session, totals, validation }: SplitCheckRec
 
         return (
           <View key={breakdown.personId} style={styles.personBlock}>
-            <ReceiptRow
-              label={participant.name.toUpperCase()}
-              value={`$${breakdown.total.toFixed(2)}`}
-              bold
-              size="xl"
-            />
+            <View style={styles.personHeader}>
+              <View style={styles.personTitle}>
+                <ReceiptText bold size="xl" style={styles.personName}>
+                  {participant.name.toUpperCase()}
+                </ReceiptText>
+                {onEditPerson ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Edit ${participant.name}'s order`}
+                    hitSlop={8}
+                    onPress={() => onEditPerson(breakdown.personId)}
+                    style={styles.editButton}>
+                    <ReceiptText bold size="sm">
+                      EDIT
+                    </ReceiptText>
+                  </Pressable>
+                ) : null}
+              </View>
+              <ReceiptText bold size="xl">
+                ${breakdown.total.toFixed(2)}
+              </ReceiptText>
+            </View>
             <ReceiptRow label="  Food" value={`$${breakdown.food.toFixed(2)}`} size="sm" />
             <ReceiptRow label="  Tax" value={`$${breakdown.tax.toFixed(2)}`} size="sm" />
             <ReceiptRow label="  Tip" value={`$${breakdown.tip.toFixed(2)}`} size="sm" />
@@ -83,5 +106,30 @@ const styles = StyleSheet.create({
   },
   personBlock: {
     gap: Spacing.one,
+  },
+  personHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: Spacing.two,
+  },
+  personTitle: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+    paddingRight: Spacing.two,
+  },
+  personName: {
+    flexShrink: 1,
+  },
+  editButton: {
+    paddingVertical: 2,
+    paddingHorizontal: Spacing.two,
+    borderRadius: 4,
+    borderWidth: 1.5,
+    borderColor: ReceiptPalette.ink,
+    backgroundColor: ReceiptPalette.paper,
   },
 });
