@@ -5,6 +5,6 @@
     "build": "npm --prefix Receipt-Splitter install && npm --prefix Receipt-Splitter exec expo export -- --platform web"
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   }
 }

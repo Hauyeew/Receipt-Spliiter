@@ -1,6 +1,7 @@
 {
   "installCommand": "npm --prefix Receipt-Splitter install",
-  "buildCommand": "npm --prefix Receipt-Splitter exec expo export -- --platform web",
+  "buildCommand": "npm --prefix Receipt-Splitter run build",
   "outputDirectory": "Receipt-Splitter/dist",
+  "framework": null,
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
