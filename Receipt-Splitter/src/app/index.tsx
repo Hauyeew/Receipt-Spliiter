@@ -17,9 +17,6 @@ export default function HomeScreen() {
         <ReceiptText center bold size="xl">
           RECEIPT SPLITTER
         </ReceiptText>
-        <ReceiptText center muted size="sm">
-          OPEN FOR BUSINESS
-        </ReceiptText>
         <ReceiptDivider />
         <ReceiptText center>
           Upload a receipt, pick what everyone ordered, and split tax and tip fairly.

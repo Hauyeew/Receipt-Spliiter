@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: receipt-splitter-scan-api
+    runtime: node
+    rootDir: Receipt-Splitter/server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NODE_VERSION
+        value: "20"
